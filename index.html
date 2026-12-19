@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داستان ما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Vazirmatn:wght@200;300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+  <div class="sky"></div>
+
+  <!-- بالای صفحه: شمارنده -->
+  <header class="hero">
+    <img class="hero-deco deco-r" src="stitch/stitch4.png" alt="">
+    <img class="hero-deco deco-l" src="stitch/stitch1.png" alt="">
+
+    <p class="names"><span id="name1"></span><span class="heart">♥</span><span id="name2"></span></p>
+    <h1>این‌قدر با هم بودیم</h1>
+
+    <div class="counter">
+      <div><b id="cDays">۰</b><span>روز</span></div>
+      <div><b id="cHours">۰</b><span>ساعت</span></div>
+      <div><b id="cMinutes">۰</b><span>دقیقه</span></div>
+      <div><b id="cSeconds">۰</b><span>ثانیه</span></div>
+    </div>
+
+    <p class="totals" id="totals"></p>
+    <a class="scroll" href="#story">داستان ما</a>
+  </header>
+
+  <main id="story">
+    <div class="moments">
+      <!-- روزی که آشنا شدیم -->
+      <section class="moment">
+        <div class="photo-wrap">
+          <figure class="arch photo" id="meetPhotoBox">
+            <img id="meetPhoto" alt="روزی که آشنا شدیم">
+          </figure>
+          <img class="peek" src="stitch/stitch3.png" alt="">
+        </div>
+        <h2>روزی که آشنا شدیم</h2>
+        <p class="big" id="meetDay"></p>
+        <p class="small" id="meetStory"></p>
+      </section>
+
+      <!-- اولین دیت -->
+      <section class="moment">
+        <div class="photo-wrap">
+          <figure class="arch photo" id="placePhotoBox">
+            <img id="placePhoto" alt="اولین دیت ما">
+          </figure>
+          <img class="peek" src="stitch/stitch5.png" alt="">
+        </div>
+        <h2>اولین دیت ما</h2>
+        <p class="big" id="placeName"></p>
+        <p class="small" id="placeStory"></p>
+      </section>
+    </div>
+
+    <div class="album-cta">
+      <img class="cta-deco" src="stitch/stitch6.png" alt="">
+      <a class="album-btn" href="album.html">آلبوم من</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-stickers">
+      <img src="stitch/stitch8.png" alt="">
+      <img src="stitch/stitch11.png" alt="">
+      <img src="stitch/stitch9.png" alt="">
+    </div>
+    <p> از طرف ممد </p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="fx.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

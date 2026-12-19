@@ -1,0 +1,526 @@
+/* =====================================================
+   فونت‌ها و رنگ‌ها (اگه خواستی رنگ عوض کنی، همین بالا رو تغییر بده)
+   ===================================================== */
+:root {
+  --display: "Lalezar", "Vazirmatn", sans-serif;
+  --script: "Aref Ruqaa", "Vazirmatn", serif;
+
+  --ink: #1d3a6b;
+  --soft: #5b78a8;
+  --blue: #2f7de1;
+  --pink: #ff6aa9;
+  --sky-top: #a9d6ff;
+  --sky-mid: #cfe9ff;
+  --sky-low: #eaf6ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--sky-low);
+  line-height: 2;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== آسمون ========== */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(255, 255, 255, .95), transparent 42%),
+    radial-gradient(ellipse 60% 28% at 12% 106%, #fff, transparent 72%),
+    radial-gradient(ellipse 70% 32% at 88% 108%, #fff, transparent 72%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 78%, #f7fcff 100%);
+}
+
+/* ابرهای نرم */
+.cloud {
+  position: fixed;
+  left: 0;
+  z-index: -3;
+  background: #fff;
+  border-radius: 999px;
+  filter: blur(16px);
+  opacity: .75;
+  pointer-events: none;
+  animation: cloud linear infinite;
+}
+
+@keyframes cloud {
+  from { transform: translateX(-40vw); }
+  to   { transform: translateX(140vw); }
+}
+
+/* قلب‌های سفید */
+.hearts {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -60px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(47, 125, 225, .45);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0%   { transform: translateY(0) translateX(0) rotate(-12deg); opacity: 0; }
+  10%  { opacity: var(--o, .8); }
+  50%  { transform: translateY(-60vh) translateX(18px) rotate(8deg); }
+  90%  { opacity: var(--o, .8); }
+  100% { transform: translateY(-118vh) translateX(-14px) rotate(22deg); opacity: 0; }
+}
+
+/* استیچ‌های شناور توی پس‌زمینه */
+.drifters {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drift {
+  position: absolute;
+  left: 0;
+  animation: drift linear infinite;
+}
+
+.drift img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: .92;
+  filter: drop-shadow(0 8px 14px rgba(29, 58, 107, .22));
+  animation: bob ease-in-out infinite;
+}
+
+@keyframes drift {
+  from { transform: translateX(-180px); }
+  to   { transform: translateX(calc(100vw + 180px)); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-16px) rotate(4deg); }
+}
+
+/* قلب‌هایی که با لمس صفحه می‌پرن */
+.burst {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  font-size: 18px;
+  animation: pop .9s ease-out forwards;
+}
+
+@keyframes pop {
+  from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  to   { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.4); opacity: 0; }
+}
+
+/* ========== بالای صفحه ========== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.25rem 7rem;
+}
+
+.names {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.heart {
+  color: var(--pink);
+  display: inline-block;
+  animation: beat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(255, 106, 169, .55));
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.4); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 9vw, 4.6rem);
+  line-height: 1.5;
+  margin: .2rem 0 1.8rem;
+  text-shadow: 0 3px 0 #fff, 0 10px 30px rgba(255, 255, 255, .9);
+}
+
+/* ========== شمارنده ========== */
+.counter { display: flex; justify-content: center; align-items: flex-start; }
+
+.counter > div {
+  padding: 0 clamp(.5rem, 2.6vw, 2rem);
+  min-width: 4rem;
+  position: relative;
+}
+
+.counter > div + div::before {
+  content: "♥";
+  position: absolute;
+  inset-inline-start: -.45rem;
+  top: 28%;
+  font-size: .9rem;
+  color: var(--pink);
+  opacity: .8;
+}
+
+.counter b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 14vw, 8rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(160deg, var(--blue), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 12px 22px rgba(47, 125, 225, .3));
+}
+
+.counter span {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
+}
+
+.totals {
+  margin-top: 1.6rem;
+  font-family: var(--script);
+  font-size: clamp(1.05rem, 3.4vw, 1.4rem);
+  color: var(--soft);
+  max-width: 34rem;
+  line-height: 2;
+}
+
+.scroll {
+  margin-top: 2.4rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--blue);
+  background: rgba(255, 255, 255, .7);
+  text-decoration: none;
+  padding: .1rem 1.6rem .3rem;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  transition: background .25s, color .25s;
+}
+.scroll:hover, .scroll:focus-visible { background: var(--blue); color: #fff; outline: none; }
+
+/* استیچ‌های گوشه‌ی بالای صفحه */
+.hero-deco {
+  position: absolute;
+  bottom: 3vh;
+  width: clamp(84px, 17vw, 170px);
+  height: auto;
+  filter: drop-shadow(0 10px 16px rgba(29, 58, 107, .25));
+  animation: bob 4.5s ease-in-out infinite;
+}
+.deco-r { right: 3vw; }
+.deco-l { left: 3vw; animation-delay: -2s; }
+
+/* ========== لحظه‌های ما ========== */
+main { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+
+.moments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.moment { text-align: center; padding: 2rem 0; }
+
+.moment h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: var(--blue);
+  margin-top: 1.8rem;
+  line-height: 1.6;
+}
+
+.moment .big {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  margin-top: .1rem;
+}
+
+.moment .small {
+  font-family: var(--script);
+  font-size: 1.25rem;
+  color: var(--soft);
+  max-width: 24rem;
+  margin: .4rem auto 0;
+}
+
+.photo-wrap { position: relative; width: min(100%, 17rem); margin: 0 auto; }
+
+/* قاب طاقی عکس */
+.arch {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 1rem 1rem;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, .9),
+    0 0 0 8px rgba(47, 125, 225, .35),
+    0 24px 60px rgba(47, 125, 225, .3);
+}
+
+.photo { position: relative; background: rgba(255, 255, 255, .6); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* استیچ کوچولو که کنار قاب سرک می‌کشه */
+.peek {
+  position: absolute;
+  width: 34%;
+  height: auto;
+  bottom: -14px;
+  inset-inline-end: -18%;
+  filter: drop-shadow(0 8px 12px rgba(29, 58, 107, .28));
+  animation: bob 5s ease-in-out infinite;
+}
+
+/* وقتی عکس هنوز نذاشتی */
+.missing img, .missing video { display: none; }
+.missing::after {
+  content: "عکس شما اینجا";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--script);
+  font-size: 1.3rem;
+  color: var(--soft);
+  border: 2px dashed rgba(47, 125, 225, .5);
+  border-radius: inherit;
+}
+
+/* دکمه‌ی آلبوم */
+.album-cta {
+  text-align: center;
+  padding: 3rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+}
+
+.cta-deco {
+  width: clamp(110px, 24vw, 170px);
+  height: auto;
+  filter: drop-shadow(0 10px 16px rgba(29, 58, 107, .25));
+  animation: bob 4.8s ease-in-out infinite;
+}
+
+.album-btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 1.9rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--pink));
+  padding: .1rem 3.4rem .35rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(47, 125, 225, .45);
+  animation: glow 2.6s ease-in-out infinite;
+  transition: transform .25s;
+}
+.album-btn:hover, .album-btn:focus-visible { transform: translateY(-4px) scale(1.04); outline: none; }
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 12px 34px rgba(47, 125, 225, .4); }
+  50%      { box-shadow: 0 16px 48px rgba(255, 106, 169, .6); }
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  font-family: var(--script);
+  font-size: 1.2rem;
+  color: var(--soft);
+}
+
+.foot-stickers {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: .6rem;
+}
+.foot-stickers img { height: clamp(60px, 14vw, 100px); width: auto; filter: drop-shadow(0 6px 10px rgba(29, 58, 107, .22)); }
+
+/* ========== صفحه‌ی آلبوم ========== */
+.album {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.album-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: .5rem 0;
+}
+
+.album-top h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--blue);
+  line-height: 1.5;
+  text-shadow: 0 2px 0 #fff;
+}
+
+.back {
+  position: absolute;
+  inset-inline-start: 0;
+  font-family: var(--script);
+  font-size: 1.15rem;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 0 1rem;
+}
+
+.page {
+  width: 100%;
+  text-align: center;
+  animation: pageIn .5s ease;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.frame-wrap { position: relative; width: 100%; max-width: 28rem; margin: 0 auto; }
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 60vh;
+  margin: 0 auto;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .65);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, .95),
+    0 0 0 8px rgba(47, 125, 225, .3),
+    0 26px 64px rgba(47, 125, 225, .32);
+}
+
+.frame img, .frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+.frame video { object-fit: contain; }
+
+/* استیچ گوشه‌ی هر صفحه */
+.page-sticker {
+  position: absolute;
+  width: clamp(70px, 20vw, 104px);
+  height: auto;
+  top: -40px;
+  inset-inline-end: -14px;
+  z-index: 2;
+  filter: drop-shadow(0 8px 12px rgba(29, 58, 107, .3));
+  transform: rotate(8deg);
+  animation: bob 4.6s ease-in-out infinite;
+}
+
+.page .caption {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin-top: 1.4rem;
+  line-height: 1.7;
+}
+
+.empty { font-family: var(--script); font-size: 1.3rem; color: var(--soft); }
+
+/* دکمه‌های پایین آلبوم */
+.album-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .8rem 0 1.2rem;
+}
+
+.album-nav button {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--blue);
+  background: rgba(255, 255, 255, .85);
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  padding: 0 1.6rem .2rem;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.album-nav button:hover:not(:disabled),
+.album-nav button:focus-visible { background: var(--blue); color: #fff; transform: translateY(-2px); outline: none; }
+.album-nav button:disabled { opacity: .35; cursor: default; }
+
+#pageInfo { font-family: var(--script); font-weight: 700; font-size: 1.25rem; color: var(--soft); }
+
+/* ========== موبایل ========== */
+@media (max-width: 720px) {
+  .moments { grid-template-columns: 1fr; gap: 1rem; }
+  .peek { inset-inline-end: -10%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .heart, .hero-deco, .peek, .cta-deco, .album-btn, .page, .page-sticker { animation: none; }
+  html { scroll-behavior: auto; }
+}
