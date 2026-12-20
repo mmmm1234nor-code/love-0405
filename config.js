@@ -24,7 +24,7 @@ const CONFIG = {
 
   // ===== آلبوم من =====
   // ۲۳ عکس و ۲ فیلم = ۲۵ صفحه. هر خط یه صفحه‌ست و ترتیب خط‌ها همون ترتیب صفحه‌هاست.
-  album: [
+    album: [
     { type: "photo", src: "images/photo1.jpg", caption: "دوست دارم" },
     { type: "photo", src: "images/photo2.jpg", caption: "از لحظه‌ای که دیدمت" },
     { type: "photo", src: "images/photo3.jpg", caption: "از اولین باری که باهات حرف زدم" },
@@ -47,10 +47,10 @@ const CONFIG = {
     { type: "photo", src: "images/photo18.jpg", caption: "از وقتی نبودنت رو حس کردم" },
     { type: "photo", src: "images/photo19.jpg", caption: "از وقتی فهمیدم با بقیه فرق داری" },
     { type: "photo", src: "images/photo20.jpg", caption: "از وقتی بودنت قشنگ‌ترین اتفاق روزامه" },
-    { type: "photo", src: "images/photo21.jpg", caption: "از وقتی آینده رو با حضورت تصور کردم" }, 
-        { type: "photo", src: "images/photo25.jpg", caption: " از وقتی تو شدی دلیل لبخندام" },
-    { type: "photo", src: "images/photo22.jpg", caption: "از وقتی فهمیدم دلم بهت وا بسته شده" },
-        { type: "photo", src: "images/photo23.jpg", caption: "از وقتی دلم عاشقت شد" },
+    { type: "photo", src: "images/photo21.jpg", caption: "از وقتی آینده رو با حضورت تصور کردم" },
+    { type: "photo", src: "images/photo25.jpg", caption: "از وقتی تو شدی دلیل لبخندام" },
+    { type: "photo", src: "images/photo22.jpg", caption: "از وقتی فهمیدم دلم بهت وابسته شده" },
+    { type: "photo", src: "images/photo23.jpg", caption: "از وقتی دلم عاشقت شد" },
     { type: "photo", src: "images/photo24.jpg", caption: "و از وقتی فهمیدم دوست داشتنت برام یه حس معمولی نیست ❤️" }
   ],
 
